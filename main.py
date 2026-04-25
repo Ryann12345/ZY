@@ -37,16 +37,19 @@ class BoardGameStoreApp(ctk.CTk):
         logo_label = ctk.CTkLabel(self.sidebar, text="🎲 桌游计费", font=ctk.CTkFont(size=20, weight="bold"))
         logo_label.grid(row=0, column=0, padx=20, pady=(20, 10))
         
-        self.nav_dashboard = ctk.CTkButton(self.sidebar, text="📊 收银看板", command=self.show_dashboard,
-                                              corner_radius=8, height=40, font=ctk.CTkFont(size=14))
+        self.nav_dashboard = ctk.CTkButton(self.sidebar, text="  收银看板", command=self.show_dashboard,
+                                              corner_radius=8, height=40, font=ctk.CTkFont(size=14),
+                                              fg_color=("#e8f4fd", "#2d2d2d"), text_color=("#2c3e50", "white"))
         self.nav_dashboard.grid(row=1, column=0, padx=20, pady=10, sticky="ew")
         
-        self.nav_history = ctk.CTkButton(self.sidebar, text="📜 历史订单", command=self.show_history,
-                                          corner_radius=8, height=40, font=ctk.CTkFont(size=14))
+        self.nav_history = ctk.CTkButton(self.sidebar, text="  历史订单", command=self.show_history,
+                                          corner_radius=8, height=40, font=ctk.CTkFont(size=14),
+                                          fg_color=("#e8f4fd", "#2d2d2d"), text_color=("#2c3e50", "white"))
         self.nav_history.grid(row=2, column=0, padx=20, pady=10, sticky="ew")
         
-        self.nav_settings = ctk.CTkButton(self.sidebar, text="⚙️ 系统设置", command=self.show_settings,
-                                           corner_radius=8, height=40, font=ctk.CTkFont(size=14))
+        self.nav_settings = ctk.CTkButton(self.sidebar, text="  系统设置", command=self.show_settings,
+                                           corner_radius=8, height=40, font=ctk.CTkFont(size=14),
+                                           fg_color=("#e8f4fd", "#2d2d2d"), text_color=("#2c3e50", "white"))
         self.nav_settings.grid(row=3, column=0, padx=20, pady=10, sticky="ew")
         
         version_label = ctk.CTkLabel(self.sidebar, text="版本 1.0.0", font=ctk.CTkFont(size=10))
@@ -170,9 +173,9 @@ class BoardGameStoreApp(ctk.CTk):
     def _update_nav_buttons(self, active_btn):
         for btn in [self.nav_dashboard, self.nav_history, self.nav_settings]:
             if btn == active_btn:
-                btn.configure(fg_color=("#3b8ed0", "#1f6aa5"))
+                btn.configure(fg_color=("#3b8ed0", "#1f6aa5"), text_color="white")
             else:
-                btn.configure(fg_color=("gray85", "gray40"))
+                btn.configure(fg_color=("#e8f4fd", "#2d2d2d"), text_color=("#2c3e50", "white"))
                 
     def change_appearance(self, mode):
         ctk.set_appearance_mode(mode)
