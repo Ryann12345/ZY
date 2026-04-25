@@ -85,30 +85,30 @@ class TableCard(ctk.CTkFrame):
             # 人数
             people_frame = ctk.CTkFrame(info_grid, fg_color="transparent")
             people_frame.pack(side="left", expand=True, fill="x")
-            ctk.CTkLabel(people_frame, text="👥 人数", font=ctk.CTkFont(size=12), text_color="gray").pack()
-            ctk.CTkLabel(people_frame, text=str(table.people_count), font=ctk.CTkFont(size=16, weight="bold")).pack()
+            ctk.CTkLabel(people_frame, text="◆ 人数", font=ctk.CTkFont(size=13), text_color="gray").pack()
+            ctk.CTkLabel(people_frame, text=str(table.people_count), font=ctk.CTkFont(size=16, weight="bold")).pack(pady=(2, 0))
             
             # 套餐
             package_frame = ctk.CTkFrame(info_grid, fg_color="transparent")
             package_frame.pack(side="left", expand=True, fill="x")
-            ctk.CTkLabel(package_frame, text="📦 套餐", font=ctk.CTkFont(size=12), text_color="gray").pack()
+            ctk.CTkLabel(package_frame, text="■ 套餐", font=ctk.CTkFont(size=13), text_color="gray").pack()
             package_name = table.current_package.name if table.current_package else "-"
-            ctk.CTkLabel(package_frame, text=package_name, font=ctk.CTkFont(size=16, weight="bold")).pack()
+            ctk.CTkLabel(package_frame, text=package_name, font=ctk.CTkFont(size=16, weight="bold")).pack(pady=(2, 0))
             
             # 时长
             duration_frame = ctk.CTkFrame(info_grid, fg_color="transparent")
             duration_frame.pack(side="left", expand=True, fill="x")
-            ctk.CTkLabel(duration_frame, text="⏱️ 时长", font=ctk.CTkFont(size=12), text_color="gray").pack()
+            ctk.CTkLabel(duration_frame, text="▶ 时长", font=ctk.CTkFont(size=13), text_color="gray").pack()
             duration_text = format_duration(table.duration)
-            ctk.CTkLabel(duration_frame, text=duration_text, font=ctk.CTkFont(size=16, weight="bold")).pack()
+            ctk.CTkLabel(duration_frame, text=duration_text, font=ctk.CTkFont(size=16, weight="bold")).pack(pady=(2, 0))
             
             # 金额
             amount_frame = ctk.CTkFrame(content_frame, fg_color="transparent")
             amount_frame.pack(fill="x", pady=(15, 10))
             
-            ctk.CTkLabel(amount_frame, text="💵 当前金额", font=ctk.CTkFont(size=12), text_color="gray").pack()
+            ctk.CTkLabel(amount_frame, text="★ 当前金额", font=ctk.CTkFont(size=14), text_color="gray").pack()
             ctk.CTkLabel(amount_frame, text=f"¥{table.current_amount:.2f}", 
-                        font=ctk.CTkFont(size=20, weight="bold"), text_color="#e74c3c").pack()
+                        font=ctk.CTkFont(size=24, weight="bold"), text_color="#e74c3c").pack(pady=(3, 0))
             
             # 按钮区域
             btn_frame = ctk.CTkFrame(content_frame, fg_color="transparent")
@@ -123,7 +123,7 @@ class TableCard(ctk.CTkFrame):
                                              corner_radius=8, height=35, font=ctk.CTkFont(size=14), fg_color="#e67e22")
                 checkout_btn.pack(side="left", expand=True, fill="x", padx=(5, 0))
             else:  # pending
-                checkout_btn = ctk.CTkButton(btn_frame, text="立即结账", command=lambda: self.app.checkout(table.table_number),
+                checkout_btn = ctk.CTkButton(btn_frame, text="结账", command=lambda: self.app.checkout(table.table_number),
                                              corner_radius=8, height=35, font=ctk.CTkFont(size=14), fg_color="#e67e22")
                 checkout_btn.pack(fill="x")
 

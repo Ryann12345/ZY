@@ -37,16 +37,19 @@ class BoardGameStoreApp(ctk.CTk):
         logo_label = ctk.CTkLabel(self.sidebar, text="🎲 桌游计费", font=ctk.CTkFont(size=20, weight="bold"))
         logo_label.grid(row=0, column=0, padx=20, pady=(20, 10))
         
-        self.nav_dashboard = ctk.CTkButton(self.sidebar, text="📊 收银看板", command=self.show_dashboard,
-                                              corner_radius=8, height=40, font=ctk.CTkFont(size=14))
+        self.nav_dashboard = ctk.CTkButton(self.sidebar, text="  收银看板", command=self.show_dashboard,
+                                              corner_radius=8, height=40, font=ctk.CTkFont(size=14),
+                                              fg_color=("#e8f4fd", "#2d2d2d"), text_color=("#2c3e50", "white"))
         self.nav_dashboard.grid(row=1, column=0, padx=20, pady=10, sticky="ew")
         
-        self.nav_history = ctk.CTkButton(self.sidebar, text="📜 历史订单", command=self.show_history,
-                                          corner_radius=8, height=40, font=ctk.CTkFont(size=14))
+        self.nav_history = ctk.CTkButton(self.sidebar, text="  历史订单", command=self.show_history,
+                                          corner_radius=8, height=40, font=ctk.CTkFont(size=14),
+                                          fg_color=("#e8f4fd", "#2d2d2d"), text_color=("#2c3e50", "white"))
         self.nav_history.grid(row=2, column=0, padx=20, pady=10, sticky="ew")
         
-        self.nav_settings = ctk.CTkButton(self.sidebar, text="⚙️ 系统设置", command=self.show_settings,
-                                           corner_radius=8, height=40, font=ctk.CTkFont(size=14))
+        self.nav_settings = ctk.CTkButton(self.sidebar, text="  系统设置", command=self.show_settings,
+                                           corner_radius=8, height=40, font=ctk.CTkFont(size=14),
+                                           fg_color=("#e8f4fd", "#2d2d2d"), text_color=("#2c3e50", "white"))
         self.nav_settings.grid(row=3, column=0, padx=20, pady=10, sticky="ew")
         
         version_label = ctk.CTkLabel(self.sidebar, text="版本 1.0.0", font=ctk.CTkFont(size=10))
@@ -84,22 +87,9 @@ class BoardGameStoreApp(ctk.CTk):
         tables_frame_container = ctk.CTkFrame(self.dashboard_frame, corner_radius=15, fg_color="transparent")
         tables_frame_container.grid(row=1, column=0, padx=20, pady=(0, 20), sticky="nsew")
         
-        canvas = ctk.CTkCanvas(tables_frame_container, bg="#f5f7fa", highlightthickness=0)
-        scrollbar = ctk.CTkScrollbar(tables_frame_container, orientation="vertical", command=canvas.yview)
-        self.tables_frame = ctk.CTkFrame(canvas, fg_color="transparent")
-        
-        self.tables_frame.bind("<Configure>", lambda e: canvas.configure(scrollregion=canvas.bbox("all")))
-        
-        canvas.create_window((0, 0), window=self.tables_frame, anchor="nw", width=canvas.winfo_width())
-        canvas.configure(yscrollcommand=scrollbar.set)
-        
-        canvas.pack(side="left", fill="both", expand=True)
-        scrollbar.pack(side="right", fill="y")
-        
-        def _on_canvas_configure(event):
-            canvas.itemconfig("all", width=event.width)
-        
-        canvas.bind("<Configure>", _on_canvas_configure)
+        self.tables_scrollable = ctk.CTkScrollableFrame(tables_frame_container, corner_radius=15)
+        self.tables_scrollable.pack(fill="both", expand=True)
+        self.tables_frame = self.tables_scrollable
         
     def _setup_history(self):
         self.history_frame.grid_rowconfigure(1, weight=1)
@@ -183,9 +173,9 @@ class BoardGameStoreApp(ctk.CTk):
     def _update_nav_buttons(self, active_btn):
         for btn in [self.nav_dashboard, self.nav_history, self.nav_settings]:
             if btn == active_btn:
-                btn.configure(fg_color=("#3b8ed0", "#1f6aa5"))
+                btn.configure(fg_color=("#3b8ed0", "#1f6aa5"), text_color="white")
             else:
-                btn.configure(fg_color=("gray75", "gray30"))
+                btn.configure(fg_color=("#e8f4fd", "#2d2d2d"), text_color=("#2c3e50", "white"))
                 
     def change_appearance(self, mode):
         ctk.set_appearance_mode(mode)
